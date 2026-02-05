@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FieldSales - Chấm Công & Lương</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="user-info">
+                <img src="https://ui-avatars.com/api/?name=User&background=random" alt="Avatar" class="avatar">
+                <div class="user-text">
+                    <span class="greeting">Xin chào,</span>
+                    <h3 class="username">Nhân viên TV</h3>
+                </div>
+            </div>
+            <div class="notifications">
+                <i class="fa-regular fa-bell"></i>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="main-content">
+
+            <!-- SECTION: DASHBOARD (HOME) -->
+            <section id="home" class="view active">
+                <div class="card summary-card">
+                    <h4>Thu nhập tháng này</h4>
+                    <h1 class="highlight-text">12.500.000 ₫</h1>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 65%"></div>
+                    </div>
+                    <p class="sub-text">Đạt 65% mục tiêu</p>
+                </div>
+
+                <div class="grid-stats">
+                    <div class="stat-box">
+                        <i class="fa-solid fa-calendar-check color-green"></i>
+                        <span>Ngày công</span>
+                        <strong>18/26</strong>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fa-solid fa-briefcase color-blue"></i>
+                        <span>Doanh số</span>
+                        <strong>45tr</strong>
+                    </div>
+                </div>
+
+                <div class="recent-activity">
+                    <h3>Hoạt động gần đây</h3>
+                    <ul class="activity-list">
+                        <li>
+                            <div class="icon-circle check-in"><i class="fa-solid fa-arrow-right-to-bracket"></i></div>
+                            <div class="info">
+                                <strong>Check-in</strong>
+                                <span>08:00 AM - Tại VP Chính</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="icon-circle sale"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                            <div class="info">
+                                <strong>Đơn hàng mới</strong>
+                                <span>+ 5.000.000 ₫</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- SECTION: ATTENDANCE -->
+            <section id="attendance" class="view">
+                <h2>Chấm công</h2>
+                <div class="date-display">
+                    <span id="current-date">--/--/----</span>
+                    <h1 id="current-time">00:00:00</h1>
+                </div>
+
+                <div class="map-placeholder">
+                    <div id="map-status">Đang định vị...</div>
+                    <i class="fa-solid fa-location-dot map-icon"></i>
+                    <p id="location-text">Chưa xác định vị trí</p>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="btn-checkin" class="btn-large checkin">
+                        <i class="fa-solid fa-fingerprint"></i> Check In
+                    </button>
+                    <button id="btn-checkout" class="btn-large checkout" disabled>
+                        <i class="fa-solid fa-door-open"></i> Check Out
+                    </button>
+                </div>
+            </section>
+
+            <!-- SECTION: SALARY -->
+            <section id="salary" class="view">
+                <h2>Bảng Lương</h2>
+
+                <div class="salary-breakdown">
+                    <div class="breakdown-item">
+                        <span>Lương cứng</span>
+                        <span class="amount">6.000.000 ₫</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Phụ cấp</span>
+                        <span class="amount">1.500.000 ₫</span>
+                    </div>
+                    <div class="breakdown-item highlight">
+                        <span>Hoa hồng (5%)</span>
+                        <span class="amount" id="commission-amt">2.250.000 ₫</span>
+                    </div>
+                    <div class="breakdown-item deduction">
+                        <span>Khấu trừ</span>
+                        <span class="amount text-red">-0 ₫</span>
+                    </div>
+                    <hr>
+                    <div class="breakdown-item total">
+                        <span>Thực lĩnh (tạm tính)</span>
+                        <span class="amount total-amt">9.750.000 ₫</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Nhập doanh số hôm nay (VNĐ)</label>
+                    <input type="number" id="daily-revenue" placeholder="VD: 1000000">
+                    <button id="btn-add-revenue">Cập nhật</button>
+                </div>
+            </section>
+
+            <!-- SECTION: PROFILE -->
+            <section id="profile" class="view">
+                <div class="profile-header">
+                    <img src="https://ui-avatars.com/api/?name=User&background=random&size=128" alt="Avatar">
+                    <h3>Nguyễn Văn A</h3>
+                    <p>Nhân viên kinh doanh - KV1</p>
+                </div>
+                <div class="settings-list">
+                    <div class="setting-item">
+                        <i class="fa-solid fa-gear"></i> Cài đặt chung
+                    </div>
+                    <div class="setting-item">
+                        <i class="fa-solid fa-circle-info"></i> Trợ giúp
+                    </div>
+                    <div class="setting-item text-red">
+                        <i class="fa-solid fa-right-from-bracket"></i> Đăng xuất
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <div class="nav-item active" data-target="home">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </div>
+            <div class="nav-item" data-target="attendance">
+                <i class="fa-solid fa-clock"></i>
+                <span>Chấm công</span>
+            </div>
+            <div class="nav-item floating-action"> <!-- Center Highlight Button -->
+                <i class="fa-solid fa-plus"></i>
+            </div>
+            <div class="nav-item" data-target="salary">
+                <i class="fa-solid fa-wallet"></i>
+                <span>Lương</span>
+            </div>
+            <div class="nav-item" data-target="profile">
+                <i class="fa-solid fa-user"></i>
+                <span>Tôi</span>
+            </div>
+        </nav>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
